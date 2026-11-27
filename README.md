@@ -95,6 +95,7 @@ $
 |---|---|
 | `default` | `✘1 12s ✦1 dev1@dev-1:~/repo (main ↑2)$` |
 | `space` | `✧ dev1@dev-1:~/repo ⋆ main ◉1 ▴2 ☄ 1 ⋅ 12s ✶ 1 ☾ ❯` |
+| `tempo-ember` `tempo-thread` | `✘1 12s ✦1 dev1@dev-1:~/repo (main ↑2) ❯` |
 
 ```bash
 prompt_theme            # 테마 목록. 현재 테마에 * 표시
@@ -121,6 +122,8 @@ rc 파일에 계속 쓰려면 `prompt.sh`를 source하기 전에 `PROMPT_THEME=s
 `space`는 상태 구간을 줄 끝에 두고, git 구간에 괄호를 쓰지 않으며, 기반 프롬프트를 테마 모양으로 새로 만든다. bash에서는 이때도 창 제목 설정만 이어받는다.
 
 > **주의**: 터미널에서 "모호한 폭의 문자를 2칸으로" 설정을 켜면 `●` `↑` `↓`처럼 폭이 모호한 문자 때문에 커서 위치가 밀릴 수 있다. `space`는 폭이 1칸으로 정해진 문자만 쓴다. 일부 폰트는 `☀` `☄` `⚠`을 이모지로 그린다.
+
+`tempo-ember`(먹)와 `tempo-thread`(시간선)는 [tempo-theme](https://github.com/Ahngbeom/tempo-theme)의 색을 쓴다. 기호는 `default`와 같고, 경로는 틀 색(놋쇠·호박), 브랜치와 정상 상태는 녹색, 스테이징 안 한 변경은 노랑, 오류는 적주황이다. 256색 터미널이 필요하고, 터미널 색도 같은 tempo 변형으로 맞추면 바탕과 어울린다. 색 값은 tempo-theme의 `dist/ansi256/`에서 옮겨 오며, 테마 파일 머리에 가져온 커밋을 적는다.
 
 ### 테마 만들기
 

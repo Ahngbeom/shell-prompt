@@ -232,7 +232,14 @@ printf 'L[%s]\n' \"\$(prompt_theme | tr '\n' ,)\"")
   check "$sh: unknown theme fails"            "$(sed -n 3p <<<"$out")" '^R\[1\]$'
   check "$sh: unknown theme keeps current"    "$(sed -n 4p <<<"$out")" '__prompt_git_branch.*\)(\\\$|%#) \]$'
   check "$sh: theme file overrides one value" "$(sed -n 5p <<<"$out")" '\(.*__prompt_git_branch.*\)>> \]$'
-  check "$sh: theme list marks current"       "$(sed -n 6p <<<"$out")" '^L\[  default,\* space,\]$'
+  check "$sh: theme list marks current"       "$(sed -n 6p <<<"$out")" '^L\[  default,\* space,  tempo-ember,  tempo-thread,\]$'
+
+  for t in ember:173 thread:179; do
+    out=$(PRE="PROMPT_THEME=tempo-${t%:*}" run_shell "$sh" "true
+${probe/P/M}")
+    check "$sh: tempo-${t%:*} dir in brass"     "$out" "1;38;5;${t#*:}"
+    check "$sh: tempo-${t%:*} char"             "$out" '❯.* \]$'
+  done
 
   out=$(PRE="NO_COLOR=1 PROMPT_THEME=space" run_shell "$sh" "false
 ${probe/P/N}")
