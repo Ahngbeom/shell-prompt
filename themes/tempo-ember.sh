@@ -1,6 +1,6 @@
 # shellcheck shell=bash disable=SC2034 # read by prompt.sh
 # Tempo Ember: warm umber with brass. Needs a 256-color terminal; looks right on the matching terminal theme.
-# Colors are the xterm-256 matches in Ahngbeom/tempo-theme dist/ansi256/tempo-ember.json (be8762e).
+# Colors are the xterm-256 matches in Ahngbeom/tempo-theme dist/ansi256/tempo-ember.json (45a66d7).
 
 __pt_base=theme
 __pt_char_gap=' '
@@ -9,9 +9,9 @@ __pt_s_char='❯'
 __pt_s_char_fail='❯'
 
 __pt_c_exit='38;5;203'
-__pt_c_dur='38;5;138'
+__pt_c_dur='38;5;144'
 __pt_c_jobs='38;5;173'
-__pt_c_host='38;5;138'
+__pt_c_host='38;5;144'
 __pt_c_dir='1;38;5;173'
 __pt_c_char='38;5;173'
 __pt_c_char_fail='38;5;203'
